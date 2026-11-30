@@ -132,12 +132,13 @@ QQC2.Page {
             return;
         }
 
+        const selectedValue = toInteger(value);
         var selected = pressAndHoldAirPodModeData.selected || {};
-        selected[side] = value;
+        selected[side] = selectedValue;
         pressAndHoldAirPodModeData.selected = selected;
 
         var update = {};
-        update[side] = value;
+        update[side] = selectedValue;
         cppBackend.setCapability("pressAndHoldAirPodMode", currentAddress(), update);
     }
 
